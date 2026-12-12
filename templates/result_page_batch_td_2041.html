@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Result — DaalCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF4E4',
+        'on-primary-container': '#0C5216',
+        'golden-yellow': '#F4B400',
+        'on-golden-yellow': '#261900',
+        'golden-container': '#FFEFD6',
+        'on-golden-container': '#5D4200',
+        'surface': '#FAFAF5',
+        'on-surface': '#1A1C19',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C19',
+        'surface-container': '#F1F1EC',
+        'on-surface-container': '#454744',
+        'on-surface-muted': '#5D5F5B',
+        'outline': '#E2E3DE',
+        'outline-strong': '#C6C7C2',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4E4',
+        'on-success-container': '#003909',
+        'warning': '#F9A825',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEFD6',
+        'on-warning-container': '#643F00',
+        'danger': '#C62828',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        min-height: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header,
+      #result-actions-bar,
+      #action-toast,
+      #overlay-toggle-label {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      article {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top App Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-9 h-9 rounded bg-primary text-golden-yellow flex items-center justify-center shadow-sm">
+          <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DaalCheck</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="/" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-container transition-colors duration-state-change">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline bg-surface-card px-page-margin py-3">
+      <div class="flex flex-col gap-1">
+        <a href="/" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3 py-2.5 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Inspection Result Content -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-6 md:py-gutter-xl flex flex-col gap-6">
+
+    <!-- Empty / Not-Found State (shown when no batch exists or ?id= is invalid) -->
+    <section id="result-empty-state" class="hidden bg-surface-card rounded-lg border border-outline p-8 shadow-sm flex flex-col items-center text-center gap-4">
+      <span class="w-12 h-12 rounded-full bg-surface-container text-on-surface-muted flex items-center justify-center">
+        <i data-lucide="file-search" class="w-6 h-6" aria-hidden="true"></i>
+      </span>
+      <div class="flex flex-col gap-1 max-w-md">
+        <h1 id="result-empty-title" class="font-headline text-headline-md text-on-surface">No inspection result selected</h1>
+        <p id="result-empty-text" class="font-body text-body-md text-on-surface-muted">Upload a Toor Daal photo to run an inspection, or select a saved batch from History.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/upload" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors">Analyse Sample</a>
+        <a href="/history" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-card text-on-surface border border-outline-strong font-label text-label-lg hover:bg-surface-container transition-colors">View History</a>
+      </div>
+    </section>
+
+    <div id="result-content" class="flex flex-col gap-6">
+    <!-- Batch Context Header -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="res-batch-number" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary bg-primary-container px-2.5 py-0.5 rounded-sm tabular-nums">Batch —</span>
+          <span class="text-outline-strong" aria-hidden="true">•</span>
+          <span id="res-date" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">—</span>
+          <span class="text-outline-strong" aria-hidden="true">•</span>
+          <span id="res-weight" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">Weight not specified</span>
+        </div>
+        <h1 id="res-supplier" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">—</h1>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <span data-component-id="badge-neutral" data-component-type="badge" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-container border border-outline">
+          <i data-lucide="flask-conical" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">Adulteration: Not tested</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Primary Top Grid: Sample Image + Quality Score Gauge -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Left: Sample Image with Interactive Grain Bounding Box Overlay -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-4 h-full">
+        <header class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Grain Detection Preview</h2>
+            <p id="res-grain-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Loading detections...</p>
+          </div>
+
+          <!-- Show Overlay Toggle -->
+          <div class="flex flex-wrap items-center gap-2">
+            <label id="overlay-toggle-label" for="overlay-toggle" class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-surface-container px-3 py-1.5 rounded-full border border-outline">
+              <input id="overlay-toggle" type="checkbox" checked class="w-4 h-4 rounded-sm text-primary border-outline-strong focus:ring-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Show overlay</span>
+            </label>
+          </div>
+        </header>
+
+        <!-- Image + SVG Bounding Box Layer (tightly wrapped so coordinates align at every screen size) -->
+        <div class="w-full rounded border border-outline bg-surface-container flex items-center justify-center overflow-hidden min-h-[240px]">
+          <div id="result-image-stage" class="relative inline-block max-w-full">
+            <img id="result-image" src="" alt="Uploaded Toor Daal sample" class="block max-w-full max-h-[460px] w-auto h-auto">
+            <svg id="grain-overlay-svg" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-state-change" aria-label="Color-coded AI grain detection bounding boxes"></svg>
+          </div>
+        </div>
+
+        <!-- Overlay Legend -->
+        <div id="result-legend" class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1"></div>
+      </article>
+
+      <!-- Right: Circular Quality Score Gauge & Grade Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
+        <header class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide text-on-surface-muted">Quality Score</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Scale 0–100</span>
+        </header>
+
+        <!-- Circular Gauge -->
+        <div class="flex flex-col items-center justify-center gap-4 py-2">
+          <div class="relative w-44 h-44 flex items-center justify-center">
+            <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" aria-hidden="true">
+              <circle cx="80" cy="80" r="66" fill="none" stroke="#F1F1EC" stroke-width="14"></circle>
+              <circle id="gauge-circle" cx="80" cy="80" r="66" fill="none" stroke="#F9A825" stroke-width="14" stroke-linecap="round" stroke-dasharray="414.69" stroke-dashoffset="414.69"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="res-score" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">--</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">out of 100</span>
+            </div>
+          </div>
+
+          <!-- Grade Badge -->
+          <span id="res-grade-badge" role="status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container text-on-surface-container">
+            <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+            <span id="res-grade-label" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wide">—</span>
+          </span>
+          <p id="res-grade-note" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center max-w-prose text-pretty"></p>
+        </div>
+
+        <!-- Quick Summary Row -->
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-outline">
+          <div class="bg-surface-container rounded p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Good Grains</span>
+            <span id="res-good-pct" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success tabular-nums">—</span>
+          </div>
+          <div class="bg-surface-container rounded p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Defects</span>
+            <span id="res-defect-pct" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-warning-container tabular-nums">—</span>
+          </div>
+          <div class="bg-surface-container rounded p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Impurities</span>
+            <span id="res-impurities" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted">Not tested</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Middle Grid: Grain Condition (Donut + Table) & Foreign Matter / Adulteration / Reasons -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Grain Condition Donut Chart + Breakdown Table -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-5">
+        <header class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Grain Condition Breakdown</h2>
+            <p id="res-class-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">YOLOv8 classification breakdown</p>
+          </div>
+          <span id="res-total-grains" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">0 grains</span>
+        </header>
+
+        <!-- Donut Chart + Top Summary -->
+        <div class="flex flex-col sm:flex-row items-center gap-6 py-2">
+          <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+            <svg id="res-donut-svg" viewBox="0 0 140 140" class="w-full h-full -rotate-90" aria-label="Grain condition donut chart"></svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span id="res-donut-center-pct" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">--</span>
+              <span id="res-donut-center-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Good</span>
+            </div>
+          </div>
+
+          <div id="res-donut-legend" class="grid grid-cols-2 gap-x-6 gap-y-2.5 w-full"></div>
+        </div>
+
+        <!-- Grain Condition Table -->
+        <div class="w-full overflow-x-auto rounded border border-outline">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline">
+                <tr>
+                  <th scope="col" class="py-2.5 px-4 text-on-surface-muted">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Grain Class</span>
+                  </th>
+                  <th scope="col" class="py-2.5 px-4 text-right text-on-surface-muted">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Count</span>
+                  </th>
+                  <th scope="col" class="py-2.5 px-4 text-right text-on-surface-muted">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Share</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="res-breakdown-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right Stack: Sample Condition Classifier, Foreign Matter, Adulteration Check, and Why This Grade -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+
+        <!-- Sample Condition Classifier Card (CSV Multi-label Model) -->
+        <article id="classifier-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Sample Condition Check</h2>
+            </div>
+            <span id="classifier-status-badge" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md uppercase">Not tested</span>
+          </header>
+
+          <div id="classifier-detected-row" class="bg-surface-container rounded p-3 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Detected conditions</span>
+            <span id="classifier-detected-text" data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-right">Not tested</span>
+          </div>
+
+          <div id="classifier-bars-list" class="flex flex-col gap-2.5"></div>
+          <p id="classifier-note" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+            Whole-image multi-label classification across Dal with husk, Damaged, Good, and Weevilled grains.
+          </p>
+        </article>
+
+        <!-- Foreign Matter Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="filter" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Foreign Matter</h2>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md uppercase">Not tested</span>
+          </header>
+
+          <div class="bg-surface-container rounded p-3.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Stones, husk &amp; dust check</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted">Not tested</span>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+            Foreign matter detection is not included in this version of DaalCheck.
+          </p>
+        </article>
+
+        <!-- Adulteration Check Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="flask-conical" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Adulteration Check</h2>
+            </div>
+            <span role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-muted">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Not tested</span>
+            </span>
+          </header>
+
+          <div class="bg-surface-container rounded p-3.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Surface dye / metanil yellow</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted">Not tested</span>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+            Chemical adulteration testing is not included in this version. Use a laboratory test to check for synthetic surface dyes.
+          </p>
+        </article>
+
+        <!-- Why This Grade? Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-3">
+          <header class="flex items-center gap-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-on-golden-container" aria-hidden="true"></i>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Why this grade?</h2>
+          </header>
+
+          <ul id="res-reasons-list" class="flex flex-col gap-2.5"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar -->
+    <section id="result-actions-bar" class="bg-surface-card rounded-lg border border-outline p-4 md:p-5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="btn-download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Download PDF</span>
+        </button>
+
+        <button id="btn-share" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="share-2" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span>
+        </button>
+
+        <button id="btn-save" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="bookmark-check" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="save-label" data-design-text-token="label-lg" class="font-label text-label-lg">Save</span>
+        </button>
+      </div>
+
+      <button id="btn-another" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-golden-yellow text-on-golden-yellow shadow-sm hover:bg-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+        <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyse Another Sample</span>
+      </button>
+    </section>
+    </div>
+
+    <!-- Action Feedback Toast (Hidden by default) -->
+    <div id="action-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-40 bg-primary text-on-primary px-4 py-3 rounded shadow-lg flex items-center gap-2.5">
+      <i data-lucide="check-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="action-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Saved to History</span>
+    </div>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/result.js"></script>
+</body></html>

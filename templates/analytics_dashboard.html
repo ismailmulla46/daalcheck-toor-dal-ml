@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard — DaalCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF4E4',
+        'on-primary-container': '#0C5216',
+        'golden-yellow': '#F4B400',
+        'on-golden-yellow': '#261900',
+        'golden-container': '#FFEFD6',
+        'on-golden-container': '#5D4200',
+        'surface': '#FAFAF5',
+        'on-surface': '#1A1C19',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C19',
+        'surface-container': '#F1F1EC',
+        'on-surface-container': '#454744',
+        'on-surface-muted': '#5D5F5B',
+        'outline': '#E2E3DE',
+        'outline-strong': '#C6C7C2',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4E4',
+        'on-success-container': '#003909',
+        'warning': '#F9A825',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEFD6',
+        'on-warning-container': '#643F00',
+        'danger': '#C62828',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top App Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-9 h-9 rounded bg-primary text-golden-yellow flex items-center justify-center shadow-sm">
+          <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DaalCheck</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="/" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-container transition-colors duration-state-change">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline bg-surface-card px-page-margin py-3">
+      <div class="flex flex-col gap-1">
+        <a href="/" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3 py-2.5 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-6 md:py-gutter-xl flex flex-col gap-6">
+
+    <!-- Dashboard Header & Global Filters -->
+    <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Quality Analytics Dashboard</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Track batch quality trends, and supplier reliability.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="period-filter" aria-label="Date range filter" class="py-2 px-3 rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          <option value="30d">Last 30 Days</option>
+          <option value="90d">Last 90 Days</option>
+          <option value="year">This Year</option>
+        </select>
+        <select id="dashboard-supplier-filter" aria-label="Supplier filter" class="py-2 px-3 rounded border-outline-strong bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          <option value="all">All Suppliers</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 4 KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 items-stretch">
+      <article class="bg-surface-card rounded-lg border border-outline p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Batches</span>
+          <i data-lucide="layers" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+        </div>
+        <span id="kpi-total" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">0</span>
+        <span id="kpi-total-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">In selected period</span>
+      </article>
+
+      <article class="bg-surface-card rounded-lg border border-outline p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Avg Quality Score</span>
+          <i data-lucide="gauge" class="w-4 h-4 text-on-golden-container" aria-hidden="true"></i>
+        </div>
+        <span id="kpi-avg-score" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">—</span>
+        <span id="kpi-avg-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Scale 0–100</span>
+      </article>
+
+      <article class="bg-surface-card rounded-lg border border-outline p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">% Premium Grade</span>
+          <i data-lucide="award" class="w-4 h-4 text-success" aria-hidden="true"></i>
+        </div>
+        <span id="kpi-premium-pct" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-success tabular-nums">—</span>
+        <span id="kpi-premium-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">0 of 0 batches</span>
+      </article>
+
+      <article class="bg-surface-card rounded-lg border border-outline p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Adulteration</span>
+          <i data-lucide="flask-conical" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+        </div>
+        <span id="kpi-adulteration" data-design-text-token="headline-lg" class="font-mono text-title-lg text-on-surface-muted">Not tested</span>
+        <span id="kpi-adulteration-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Not included in this version</span>
+      </article>
+    </section>
+
+    <!-- Repeat Issue Alert Banner (shown only if a supplier's last 3 batches each have >20% defects) -->
+    <section id="repeat-alert-banner" class="hidden bg-danger-container border border-danger rounded-lg p-4 md:p-5 flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <i data-lucide="shield-alert" class="w-5 h-5 text-on-danger-container shrink-0 mt-0.5" aria-hidden="true"></i>
+        <div class="flex flex-col gap-0.5">
+          <span id="repeat-alert-title" data-design-text-token="title-md" class="font-title text-title-md text-on-danger-container">Repeat Issue Alert</span>
+          <span id="repeat-alert-message" data-design-text-token="body-md" class="font-body text-body-md text-on-danger-container"></span>
+        </div>
+      </div>
+      <a id="repeat-alert-link" href="/history" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded bg-danger text-on-danger font-label text-label-md hover:opacity-90 transition-opacity">Review Batches</a>
+    </section>
+
+    <!-- Charts Grid: Quality Trend Line & Grade Distribution Donut -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Quality Trend Over Time -->
+      <article class="lg:col-span-8 bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-4 h-full">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Quality Score Trend</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Average quality score by inspection date</p>
+          </div>
+          <span id="trend-avg-badge" class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">Avg —</span>
+        </header>
+
+        <div class="w-full pt-2 flex-1 flex items-center justify-center">
+          <div id="trend-empty" class="hidden py-10 text-center font-body text-body-sm text-on-surface-muted">
+            No inspections in this filter range yet.
+          </div>
+          <svg id="trend-svg" viewBox="0 0 600 200" class="w-full h-48" aria-label="Quality score trend line chart"></svg>
+        </div>
+      </article>
+
+      <!-- Grade Distribution Donut -->
+      <article class="lg:col-span-4 bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+        <header class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Grade Distribution</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Share of analysed samples</p>
+        </header>
+
+        <div class="flex items-center justify-center py-2">
+          <div class="relative w-36 h-36 flex items-center justify-center">
+            <svg id="grade-donut-svg" viewBox="0 0 140 140" class="w-full h-full -rotate-90" aria-label="Grade distribution donut chart"></svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="grade-donut-center-pct" data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface tabular-nums">—</span>
+              <span id="grade-donut-center-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Premium</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2 border-t border-outline">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Premium (90–100)</span>
+            </div>
+            <span id="grade-pct-premium" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">0.0%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Standard (70–89)</span>
+            </div>
+            <span id="grade-pct-standard" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">0.0%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-danger"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Low (&lt;70)</span>
+            </div>
+            <span id="grade-pct-low" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">0.0%</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Supplier Comparison Table & Top Defects -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <article class="lg:col-span-7 bg-surface-card rounded-lg border border-outline shadow-sm overflow-hidden">
+        <header class="p-5 border-b border-outline flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Supplier Comparison</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Ranked by average score</span>
+        </header>
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline">
+              <tr>
+                <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Supplier</th>
+                <th scope="col" class="py-3 px-4 text-right font-label text-label-md text-on-surface-muted">Avg Score</th>
+                <th scope="col" class="py-3 px-4 text-right font-label text-label-md text-on-surface-muted">Defect %</th>
+                <th scope="col" class="py-3 px-4 text-right font-label text-label-md text-on-surface-muted">&gt;20% Defect Lots</th>
+              </tr>
+            </thead>
+            <tbody id="supplier-table-body" class="divide-y divide-outline"></tbody>
+          </table>
+        </div>
+        <div id="supplier-table-empty" class="hidden p-8 text-center font-body text-body-sm text-on-surface-muted">
+          No supplier records in this period yet.
+        </div>
+      </article>
+
+      <!-- Top Defects Breakdown -->
+      <article class="lg:col-span-5 bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-4">
+        <header class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Top Defects Across Lots</h2>
+          <p id="top-defects-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Average share across analysed inspections</p>
+        </header>
+
+        <div id="top-defects-list" class="flex flex-col gap-3.5"></div>
+        <div id="top-defects-empty" class="hidden py-6 text-center font-body text-body-sm text-on-surface-muted">
+          No defect data available yet.
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body></html>

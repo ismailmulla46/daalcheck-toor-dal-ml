@@ -1,0 +1,13 @@
+Place your trained CNN model file in this folder (e.g., cnn_model.pth, cnn_model.keras, or cnn_model.onnx)
+and configure its exact specifications in .env:
+
+  CNN_MODEL_PATH=model/<your_cnn_file>
+  CNN_FRAMEWORK=<pytorch | keras | onnx>
+  CNN_ARCHITECTURE=<torchscript | torchvision:resnet50 | custom:module:Class | keras_h5 | onnx>
+  CNN_INPUT_WIDTH=<width>
+  CNN_INPUT_HEIGHT=<height>
+  CNN_CLASSES=<Comma-separated ordered class names>
+  CNN_MULTILABEL=<true | false>
+  CNN_THRESHOLD=<e.g. 0.5>
+  CNN_PREPROCESSING=<rescale_0_1 | minus1_to_1 | imagenet | raw_0_255>
+  CNN_COLOR_MODE=<RGB | BGR>

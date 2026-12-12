@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse Sample — DaalCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF4E4',
+        'on-primary-container': '#0C5216',
+        'golden-yellow': '#F4B400',
+        'on-golden-yellow': '#261900',
+        'golden-container': '#FFEFD6',
+        'on-golden-container': '#5D4200',
+        'surface': '#FAFAF5',
+        'on-surface': '#1A1C19',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C19',
+        'surface-container': '#F1F1EC',
+        'on-surface-container': '#454744',
+        'on-surface-muted': '#5D5F5B',
+        'outline': '#E2E3DE',
+        'outline-strong': '#C6C7C2',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4E4',
+        'on-success-container': '#003909',
+        'warning': '#F9A825',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEFD6',
+        'on-warning-container': '#643F00',
+        'danger': '#C62828',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top App Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-9 h-9 rounded bg-primary text-golden-yellow flex items-center justify-center shadow-sm">
+          <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DaalCheck</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="/" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-container transition-colors duration-state-change">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline bg-surface-card px-page-margin py-3">
+      <div class="flex flex-col gap-1">
+        <a href="/" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3 py-2.5 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-6 md:py-gutter-xl flex flex-col gap-6">
+
+    <!-- Page Title -->
+    <section class="flex flex-col gap-1">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Upload or Capture Sample</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Upload a clear top-down photo of Toor Daal grains to run AI grain grading.</p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Dropzone, Preview, and Pipeline Stepper -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+
+        <!-- Upload Dropzone & Camera Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-5">
+          <div id="dropzone" class="border-2 border-dashed border-outline-strong rounded-lg bg-surface p-6 md:p-8 flex flex-col items-center text-center gap-4 transition-colors duration-state-change cursor-pointer">
+            <input id="file-input" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden">
+            <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <i data-lucide="image-plus" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drag and drop sample photo here</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Supports JPG or PNG up to 15 MB</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button id="btn-take-photo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container transition-colors duration-state-change">
+                <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Take Photo</span>
+              </button>
+
+              <button id="btn-use-sample" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-container transition-colors duration-state-change">
+                <i data-lucide="sparkles" class="w-4 h-4 text-on-golden-container" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Use Sample Image</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sample Image Preview with Crop / Retake -->
+          <div class="flex flex-col gap-3 pt-2 border-t border-outline">
+            <div class="flex items-center justify-between gap-2">
+              <span id="preview-filename" data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">No image selected yet</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-crop" type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-on-surface font-label text-label-md hover:bg-outline disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+                  <i data-lucide="crop" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Crop</span>
+                </button>
+                <button id="btn-retake" type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-on-surface font-label text-label-md hover:bg-outline disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span data-design-text-token="label-md">Retake</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Crop Mode Controls (hidden until user clicks Crop) -->
+            <div id="crop-controls" class="hidden items-center justify-between gap-3 rounded bg-golden-container text-on-golden-container px-3.5 py-2">
+              <span class="font-body text-body-sm">Drag a rectangle on the photo to crop.</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-apply-crop" type="button" class="px-3 py-1 rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors">Apply Crop</button>
+                <button id="btn-cancel-crop" type="button" class="px-3 py-1 rounded bg-surface-card text-on-surface border border-outline-strong font-label text-label-md hover:bg-surface-container transition-colors">Cancel</button>
+              </div>
+            </div>
+
+            <div class="rounded overflow-hidden border border-outline bg-surface-container flex items-center justify-center min-h-[220px]">
+              <div id="preview-empty" class="flex flex-col items-center justify-center text-center gap-2 p-8 text-on-surface-muted">
+                <i data-lucide="image" class="w-8 h-8 opacity-60" aria-hidden="true"></i>
+                <span class="font-body text-body-sm">Select, capture, or drop a Toor Daal photo to preview it here.</span>
+              </div>
+              <div id="preview-stage" class="hidden relative inline-block max-w-full">
+                <img id="preview-image" src="" alt="Preview of Toor Daal sample ready for AI inspection" class="block max-w-full max-h-[380px] w-auto h-auto select-none">
+                <canvas id="crop-canvas" class="hidden absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6-Stage AI Pipeline Loading Stepper -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">AI Inspection Pipeline</h2>
+            </div>
+            <span id="pipeline-status-badge" class="px-2.5 py-1 rounded-full bg-golden-container text-on-golden-container font-label text-label-md">Ready</span>
+          </header>
+
+          <ol id="pipeline-steps" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <li id="step-preprocess" class="flex items-center gap-3 p-3 rounded bg-surface-container text-on-surface-muted">
+              <i data-lucide="circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pre-processing</span>
+            </li>
+            <li id="step-detect" class="flex items-center gap-3 p-3 rounded bg-surface-container text-on-surface-muted">
+              <i data-lucide="circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Grain Segmentation</span>
+            </li>
+            <li id="step-classify" class="flex items-center gap-3 p-3 rounded bg-surface-container text-on-surface-muted">
+              <i data-lucide="circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Grain Classification</span>
+            </li>
+            <li id="step-foreign" class="flex items-center gap-3 p-3 rounded bg-surface-container text-on-surface-muted">
+              <i data-lucide="minus-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Foreign Matter (not included)</span>
+            </li>
+            <li id="step-adulteration" class="flex items-center gap-3 p-3 rounded bg-surface-container text-on-surface-muted">
+              <i data-lucide="minus-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Adulteration (not included)</span>
+            </li>
+            <li id="step-grading" class="flex items-center gap-3 p-3 rounded bg-surface-container text-on-surface-muted">
+              <i data-lucide="circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Grading</span>
+            </li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- Right Column: Photo Tips + Optional Batch Metadata Form -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+
+        <!-- Photo Tips Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex items-center gap-2">
+            <i data-lucide="sun" class="w-4 h-4 text-on-golden-container" aria-hidden="true"></i>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Photo Tips for Best Accuracy</h2>
+          </header>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded bg-surface-container flex items-start gap-2.5">
+              <i data-lucide="square" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Plain white or matte background</span>
+            </div>
+            <div class="p-3 rounded bg-surface-container flex items-start gap-2.5">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Bright, even natural lighting</span>
+            </div>
+            <div class="p-3 rounded bg-surface-container flex items-start gap-2.5">
+              <i data-lucide="grid-2x2" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Spread grains in a single layer</span>
+            </div>
+            <div class="p-3 rounded bg-surface-container flex items-start gap-2.5">
+              <i data-lucide="layers" class="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Avoid overlapping grains</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Optional Batch Details Form -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-5 md:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Batch Details (Optional)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Attach supplier metadata for history tracking and supplier analytics.</p>
+          </header>
+
+          <form id="batch-form" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="supplier-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Supplier Name</label>
+              <input id="supplier-name" type="text" placeholder="e.g. Sri Lakshmi Traders" class="w-full rounded border-outline-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="batch-number" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Batch / Lot Number</label>
+                <input id="batch-number" type="text" placeholder="Auto if empty" class="w-full rounded border-outline-strong bg-surface text-on-surface font-mono text-mono-md focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="sample-weight" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sample Weight (g)</label>
+                <input id="sample-weight" type="number" min="1" step="any" placeholder="e.g. 500" class="w-full rounded border-outline-strong bg-surface text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="sample-date" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Inspection Date</label>
+              <input id="sample-date" type="date" class="w-full rounded border-outline-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+
+            <div id="upload-error" role="alert" class="hidden rounded border border-danger bg-danger-container text-on-danger-container px-3.5 py-2.5 font-body text-body-sm"></div>
+
+            <button id="btn-run-analysis" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="scan-search" class="w-5 h-5" aria-hidden="true"></i>
+              <span id="btn-run-label" data-design-text-token="label-lg" class="font-label text-label-lg">Analyse Sample</span>
+            </button>
+          </form>
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/upload.js"></script>
+</body></html>

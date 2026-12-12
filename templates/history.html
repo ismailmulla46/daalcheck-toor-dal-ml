@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch History — DaalCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF4E4',
+        'on-primary-container': '#0C5216',
+        'golden-yellow': '#F4B400',
+        'on-golden-yellow': '#261900',
+        'golden-container': '#FFEFD6',
+        'on-golden-container': '#5D4200',
+        'surface': '#FAFAF5',
+        'on-surface': '#1A1C19',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C19',
+        'surface-container': '#F1F1EC',
+        'on-surface-container': '#454744',
+        'on-surface-muted': '#5D5F5B',
+        'outline': '#E2E3DE',
+        'outline-strong': '#C6C7C2',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4E4',
+        'on-success-container': '#003909',
+        'warning': '#F9A825',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEFD6',
+        'on-warning-container': '#643F00',
+        'danger': '#C62828',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top App Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-9 h-9 rounded bg-primary text-golden-yellow flex items-center justify-center shadow-sm">
+          <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DaalCheck</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="/" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-container transition-colors duration-state-change">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline bg-surface-card px-page-margin py-3">
+      <div class="flex flex-col gap-1">
+        <a href="/" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3 py-2.5 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-6 md:py-gutter-xl flex flex-col gap-6">
+
+    <!-- Page Header + Export CSV -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Inspection History</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Click any batch row to open its full grain breakdown.</p>
+      </div>
+
+      <button id="btn-export-csv" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="self-start sm:self-center inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container transition-colors duration-state-change">
+        <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Export CSV</span>
+      </button>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="bg-surface-card rounded-lg border border-outline p-4 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div class="md:col-span-5 relative">
+        <i data-lucide="search" class="w-4 h-4 text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+        <input id="history-search" type="search" placeholder="Search batch ID or supplier..." aria-label="Search batch ID or supplier" class="w-full pl-9 pr-3 py-2 rounded border-outline-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+      </div>
+
+      <div class="md:col-span-3">
+        <select id="grade-filter" aria-label="Filter by grade" class="w-full py-2 px-3 rounded border-outline-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          <option value="all">All Grades</option>
+          <option value="Premium">Premium</option>
+          <option value="Standard">Standard</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-4">
+        <select id="supplier-filter" aria-label="Filter by supplier" class="w-full py-2 px-3 rounded border-outline-strong bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          <option value="all">All Suppliers</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Interactive Batch History Table -->
+    <section class="bg-surface-card rounded-lg border border-outline shadow-sm overflow-hidden">
+      <div class="w-full overflow-x-auto">
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline">
+              <tr>
+                <th scope="col" class="py-3.5 px-4 text-on-surface-muted">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Date</span>
+                </th>
+                <th scope="col" class="py-3.5 px-4 text-on-surface-muted">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Batch ID</span>
+                </th>
+                <th scope="col" class="py-3.5 px-4 text-on-surface-muted">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Supplier</span>
+                </th>
+                <th scope="col" class="py-3.5 px-4 text-on-surface-muted">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Grade</span>
+                </th>
+                <th scope="col" class="py-3.5 px-4 text-right text-on-surface-muted">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Score</span>
+                </th>
+                <th scope="col" class="py-3.5 px-4 text-right text-on-surface-muted">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Defect %</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-outline"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Empty State (shown when no batches match) -->
+      <div id="history-empty" class="hidden p-10 text-center flex flex-col items-center gap-3">
+        <span class="w-11 h-11 rounded-full bg-surface-container text-on-surface-muted flex items-center justify-center">
+          <i data-lucide="inbox" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col gap-1">
+          <p id="history-empty-title" class="font-title text-title-md text-on-surface">No inspections recorded yet</p>
+          <p id="history-empty-text" class="font-body text-body-sm text-on-surface-muted">Analyse a Toor Daal photo to save your first batch inspection.</p>
+        </div>
+        <a href="/upload" class="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container transition-colors">Analyse Sample</a>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="px-4 py-3.5 border-t border-outline bg-surface flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span id="history-count" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Loading inspections...</span>
+        <div id="history-pagination" class="flex items-center gap-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/history.js"></script>
+</body></html>

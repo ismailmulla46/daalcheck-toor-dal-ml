@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaalCheck — AI Toor Daal Quality Detection System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF4E4',
+        'on-primary-container': '#0C5216',
+        'golden-yellow': '#F4B400',
+        'on-golden-yellow': '#261900',
+        'golden-container': '#FFEFD6',
+        'on-golden-container': '#5D4200',
+        'surface': '#FAFAF5',
+        'on-surface': '#1A1C19',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1A1C19',
+        'surface-container': '#F1F1EC',
+        'on-surface-container': '#454744',
+        'on-surface-muted': '#5D5F5B',
+        'outline': '#E2E3DE',
+        'outline-strong': '#C6C7C2',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4E4',
+        'on-success-container': '#003909',
+        'warning': '#F9A825',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFEFD6',
+        'on-warning-container': '#643F00',
+        'danger': '#C62828',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top App Navigation Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-9 h-9 rounded bg-primary text-golden-yellow flex items-center justify-center shadow-sm">
+          <i data-lucide="sprout" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DaalCheck</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="/" aria-current="page" class="px-3.5 py-2 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3.5 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-container transition-colors duration-state-change">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-outline bg-surface-card px-page-margin py-3">
+      <div class="flex flex-col gap-1">
+        <a href="/" class="px-3 py-2.5 rounded font-label text-label-lg bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/upload" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Analyse</span>
+        </a>
+        <a href="/history" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">History</span>
+        </a>
+        <a href="/dashboard" class="px-3 py-2.5 rounded font-label text-label-lg text-on-surface-muted hover:bg-surface-container">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-8 md:py-section flex flex-col gap-12">
+
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-golden-container text-on-golden-container">
+          <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">AI Toor Daal Quality Inspection</span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          Check Toor Daal quality in seconds — just upload a photo
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+          Built for traders, millers, retailers, and households. Detect broken, discoloured and other defective grains from a single photo.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <a href="/upload" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <i data-lucide="camera" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyse Sample</span>
+          </a>
+
+          <a href="/about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Grading Criteria</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="lg:col-span-6">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-4 md:p-5 shadow-sm flex flex-col gap-4">
+          <div class="relative aspect-[4/3] rounded overflow-hidden bg-golden-container border border-outline">
+            <!-- Clean fallback grain visual when external image is unavailable -->
+            <svg viewBox="0 0 400 300" class="absolute inset-0 w-full h-full" aria-hidden="true">
+              <rect width="400" height="300" fill="#FAF4E4"/>
+              <g opacity="0.9">
+                <ellipse cx="78" cy="70" rx="18" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="145" cy="62" rx="17" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="215" cy="78" rx="19" ry="14" fill="#F9A825" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="288" cy="64" rx="17" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="338" cy="86" rx="16" ry="12" fill="#E5A100" stroke="#F9A825" stroke-width="2.5"/>
+                <ellipse cx="96" cy="134" rx="18" ry="14" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="172" cy="128" rx="15" ry="11" fill="#D9822B" stroke="#C62828" stroke-width="2.5"/>
+                <ellipse cx="248" cy="136" rx="18" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="318" cy="144" rx="17" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="64" cy="182" rx="16" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="140" cy="186" rx="17" ry="12" fill="#E6B800" stroke="#F9A825" stroke-width="2.5"/>
+                <ellipse cx="222" cy="188" rx="18" ry="14" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+                <ellipse cx="298" cy="184" rx="16" ry="13" fill="#F4B400" stroke="#2E7D32" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIugWHav9u5xiC_Tf0-lXwmRZuqVcGCHFme9ZVTWONfeX9puruz7gGvQD_7bi8V_RSbFVUFRofhzImiNbb62sISa6n56wKkU16RNgiJY-xTt9pXEGaROXVdCaHOIW12DdCYjVunbS0uzlZmSvKut8XxlY2AqkrtzeYtmkoZtCiyAxYjfOkRostA7GoB1zNl74Pv4YjX94EMFD0EhK6SEujkjoIt7UDay5xt5OGO3O_NADYyxOuYgdHKmEU" alt="Macro view of Toor Daal grains inspected by DaalCheck AI" class="relative w-full h-full object-cover" onerror="this.style.display='none'">
+            <div class="absolute bottom-3 left-3 right-3 bg-surface-card border border-outline rounded p-3 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-mono text-mono-md tabular-nums">78</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Batch TD-2041</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">84% Good · Example report</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md uppercase">Standard</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works (3-Step Flow) -->
+    <section class="flex flex-col gap-5">
+      <div class="flex flex-col gap-1">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">How it works</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">From raw grain photo to objective grade report in a few steps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-6 shadow-sm flex flex-col gap-3 h-full">
+          <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+            <i data-lucide="upload-cloud" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1. Upload Photo</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+            Spread a handful of toor daal on a plain sheet and snap a photo or upload from your gallery.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-6 shadow-sm flex flex-col gap-3 h-full">
+          <span class="w-10 h-10 rounded bg-golden-container text-on-golden-container flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">2. AI Analysis</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+            Our vision pipeline detects each grain and classifies its condition.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg border border-outline p-6 shadow-sm flex flex-col gap-3 h-full">
+          <span class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center">
+            <i data-lucide="file-check-2" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3. Get Grade</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+            Receive a 0–100 Quality Score, Premium/Standard/Low grade, plain-English reasons, and a printable PDF report.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Benefits Row -->
+    <section class="bg-surface-card rounded-lg border border-outline p-6 shadow-sm">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <i data-lucide="zap" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fast</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Quick results</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <i data-lucide="scale" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Objective</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Consistent grain counts</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <i data-lucide="flask-conical-off" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No lab needed</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Test right at the mandi</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Works on any phone</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Mobile-first web app</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-outline bg-surface-card py-6">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">DaalCheck · AI Toor Daal Quality Detection</span>
+      <div class="flex items-center gap-4">
+        <a href="/about" class="font-label text-label-md text-primary hover:underline">About &amp; Help</a>
+        <a href="/dashboard" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Analytics</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/home.js"></script>
+</body></html>

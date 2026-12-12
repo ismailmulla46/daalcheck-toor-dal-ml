@@ -1,0 +1,15 @@
+.env
+*.db
+__pycache__/
+.pytest_cache/
+logs/
+uploads/*
+!uploads/.gitkeep
+!uploads/originals/
+!uploads/annotated/
+dataset/
+dataset_csv/
+dataset_fixed/
+runs_fixed/
+runs/
+model/best_orig_backup.pt
