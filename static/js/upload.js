@@ -436,6 +436,42 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
+    async function prepareUploadFile(file) {
+      // Keep payloads cleanly under Vercel's 4.5 MB request limit while preserving YOLO detail.
+      const VERCEL_SAFE_BYTES = 3.5 * 1024 * 1024;
+      if (!file || file.size <= VERCEL_SAFE_BYTES) return file;
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxSide = 1920;
+          const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const base = (file.name || 'sample').replace(/\.[^.]+$/, '');
+              resolve(new File([blob], `${base}.jpg`, { type: 'image/jpeg' }));
+            },
+            'image/jpeg',
+            0.9
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
+
     // --- Submit to POST /api/analyse ---
     if (btnRun) {
       btnRun.addEventListener('click', async () => {
@@ -460,8 +496,9 @@
         setLoadingPipelineUI();
 
         try {
+          const uploadFile = await prepareUploadFile(selectedFile);
           const formData = new FormData();
-          formData.append('image', selectedFile, selectedFile.name || 'sample.jpg');
+          formData.append('image', uploadFile, uploadFile.name || 'sample.jpg');
           formData.append('supplier', (document.getElementById('supplier-name')?.value || '').trim());
           formData.append('batch_number', (document.getElementById('batch-number')?.value || '').trim());
           formData.append('weight', (document.getElementById('sample-weight')?.value || '').trim());
@@ -475,7 +512,10 @@
 
           if (!resp.ok) {
             setErrorPipelineUI();
-            showError(data.error || 'Analysis failed. Please try again.');
+            const fallbackMsg = resp.status === 413
+              ? 'Image upload exceeded the server limit (4.5 MB). Please crop tighter or choose a smaller JPG/PNG.'
+              : `Analysis failed (${resp.status}). Please try again.`;
+            showError(data.error || fallbackMsg);
             isSubmitting = false;
             btnRun.disabled = false;
             btnRun.removeAttribute('aria-busy');

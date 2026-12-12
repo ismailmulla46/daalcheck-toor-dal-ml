@@ -1,0 +1,17 @@
+.git
+.env
+*.db
+__pycache__/
+.pytest_cache/
+logs/
+uploads/
+dataset/
+dataset_csv/
+dataset_fixed/
+runs_fixed/
+runs/
+tests/
+test_app.py
+model/best_orig_backup.pt
+DaalCheck_Project_Context.docx
+PROJECT_CONTEXT.md

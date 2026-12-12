@@ -13,8 +13,13 @@ from datetime import date, datetime, timedelta
 import httpx
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_DB_PATH = os.path.join(BASE_DIR, "daalcheck.db")
+_IS_SERVERLESS = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+DEFAULT_DB_PATH = (
+    "/tmp/daalcheck.db" if _IS_SERVERLESS else os.path.join(BASE_DIR, "daalcheck.db")
+)
 ENV_PATH = os.path.join(BASE_DIR, ".env")
+STORAGE_BUCKET = os.environ.get("SUPABASE_STORAGE_BUCKET", "batch-images")
+_BUCKET_READY = False
 
 
 def _load_dotenv_file():
@@ -620,3 +625,75 @@ def get_stats(supplier="all", period="30d", db_path=None):
         [dict(r) for r in all_supplier_rows],
         list_suppliers(db_path=db_path),
     )
+
+
+# ---------------------------------------------------------------------------
+# Supabase Storage helpers (persistent batch image storage across cold starts)
+# ---------------------------------------------------------------------------
+
+def _ensure_storage_bucket(url, key):
+    """Create the Supabase Storage bucket once if it does not already exist."""
+    global _BUCKET_READY
+    if _BUCKET_READY:
+        return True
+    try:
+        resp = httpx.post(
+            f"{url}/storage/v1/bucket",
+            headers=_supabase_headers(key),
+            json={"id": STORAGE_BUCKET, "name": STORAGE_BUCKET, "public": True},
+            timeout=10.0,
+        )
+        if resp.status_code in (200, 201, 409):
+            _BUCKET_READY = True
+            return True
+    except Exception:
+        return False
+    return False
+
+
+def upload_image_bytes(filename, data, content_type="image/jpeg"):
+    """Upload batch image bytes to Supabase Storage when Supabase is configured."""
+    url, key = _supabase_config()
+    if not (url and key) or not filename or not data:
+        return False
+    safe_name = os.path.basename(filename)
+    _ensure_storage_bucket(url, key)
+    headers = {
+        "apikey": key,
+        "Authorization": f"Bearer {key}",
+        "Content-Type": content_type,
+        "x-upsert": "true",
+    }
+    try:
+        resp = httpx.post(
+            f"{url}/storage/v1/object/{STORAGE_BUCKET}/{safe_name}",
+            headers=headers,
+            content=data,
+            timeout=20.0,
+        )
+        return resp.status_code in (200, 201)
+    except Exception:
+        return False
+
+
+def download_image_bytes(filename):
+    """Fetch batch image bytes from Supabase Storage when missing from local disk."""
+    url, key = _supabase_config()
+    if not (url and key) or not filename:
+        return None
+    safe_name = os.path.basename(filename)
+    headers = {
+        "apikey": key,
+        "Authorization": f"Bearer {key}",
+    }
+    try:
+        resp = httpx.get(
+            f"{url}/storage/v1/object/{STORAGE_BUCKET}/{safe_name}",
+            headers=headers,
+            timeout=15.0,
+        )
+        if resp.status_code == 200:
+            return resp.content
+    except Exception:
+        return None
+    return None

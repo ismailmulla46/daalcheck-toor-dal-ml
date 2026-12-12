@@ -9,6 +9,10 @@ import re
 import uuid
 
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+if os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+    os.environ.setdefault("ULTRALYTICS_CONFIG_DIR", "/tmp/Ultralytics")
+    os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/Ultralytics")
+    os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
 from datetime import date, datetime
 from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -17,7 +21,11 @@ import database
 import detector
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
+_IS_SERVERLESS = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+UPLOAD_FOLDER = (
+    os.environ.get("UPLOAD_FOLDER")
+    or ("/tmp/daalcheck_uploads" if _IS_SERVERLESS else os.path.join(BASE_DIR, "uploads"))
+)
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
@@ -116,8 +124,22 @@ def about_page():
 
 @app.route("/uploads/<path:filename>")
 def serve_upload(filename):
-    """Serve saved sample images from the uploads folder."""
-    return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
+    """Serve saved sample images from local disk or Supabase Storage fallback."""
+    safe_name = os.path.basename(filename)
+    local_path = os.path.join(app.config["UPLOAD_FOLDER"], safe_name)
+    if os.path.isfile(local_path):
+        return send_from_directory(app.config["UPLOAD_FOLDER"], safe_name)
+
+    remote_bytes = database.download_image_bytes(safe_name)
+    if remote_bytes:
+        ext = os.path.splitext(safe_name)[1].lower()
+        mimetype = "image/png" if ext == ".png" else "image/jpeg"
+        return Response(
+            remote_bytes,
+            mimetype=mimetype,
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    return jsonify({"error": "Image not found."}), 404
 
 
 # --- API Routes ---
@@ -218,7 +240,15 @@ def api_analyse():
     saved_filename = f"{uuid.uuid4().hex}{orig_ext}"
     saved_path = os.path.join(app.config["UPLOAD_FOLDER"], saved_filename)
     save_format = "PNG" if orig_ext == ".png" else "JPEG"
-    pil_img.save(saved_path, format=save_format, quality=92)
+    content_type = "image/png" if orig_ext == ".png" else "image/jpeg"
+
+    img_buf = io.BytesIO()
+    pil_img.save(img_buf, format=save_format, quality=92)
+    encoded_bytes = img_buf.getvalue()
+
+    with open(saved_path, "wb") as f:
+        f.write(encoded_bytes)
+    database.upload_image_bytes(saved_filename, encoded_bytes, content_type=content_type)
 
     batch_record = {
         "supplier": supplier,
